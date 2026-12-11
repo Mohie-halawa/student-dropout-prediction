@@ -1,0 +1,13 @@
+feature,lower_bound,upper_bound,outlier_count,outlier_percentage,zero_iqr
+Curricular units 1st sem (grade),7.3999999999999995,17.0,592,16.727889234246963,False
+Curricular units 1st sem (credited),0.0,0.0,467,13.19581802769144,True
+Age at enrollment,10.0,34.0,340,9.607233681831026,False
+Curricular units 1st sem (enrolled),2.0,10.0,329,9.29641141565414,False
+Curricular units 1st sem (without evaluations),0.0,0.0,235,6.6402938683243855,True
+Curricular units 1st sem (approved),-1.5,10.5,134,3.786380333427522,False
+Previous qualification (grade),101.75,162.95,132,3.729867194122634,False
+Curricular units 1st sem (evaluations),0.0,16.0,123,3.4755580672506357,False
+Admission grade,92.575,159.97499999999997,109,3.0799660921164174,False
+Unemployment rate,2.6500000000000004,20.65,0,0.0,False
+Inflation rate,-3.1500000000000004,6.050000000000001,0,0.0,False
+GDP,-6.9350000000000005,7.025,0,0.0,False
