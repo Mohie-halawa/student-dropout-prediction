@@ -80,3 +80,44 @@ An exploratory rule-based classifier predicting dropout whenever approved units 
 No inconsistencies were detected by the three academic consistency checks.
 
 All observations were retained. The absence of individual dropout timestamps remains a limitation when interpreting first-semester academic features as predictors of future dropout.
+
+## Experiment 004 — Initial Classifier Comparison
+
+### Objective
+
+Establish baseline performance and compare six supervised machine learning classifiers under identical cross-validation conditions.
+
+### Configuration
+
+- Training samples: 3,539
+- Candidate features: 25
+- Cross-validation: Stratified 5-fold
+- Random seed: 42
+- Preprocessing fitted independently within each training fold.
+- Initial hyperparameter configurations without optimization.
+- False negative cost: 5
+- False positive cost: 1
+- Reserved test set remains untouched.
+
+### Models
+
+- Majority-class baseline
+- Zero approved units rule-based baseline
+- K-Nearest Neighbors
+- Gaussian Naive Bayes
+- Decision Tree
+- Random Forest
+- Logistic Regression
+- Support Vector Machine
+
+### Evaluation metrics
+
+Accuracy, precision, recall, F1-score, ROC-AUC, error cost, training-validation F1 gap and fitting time.
+
+### Results
+
+Pending experiment execution.
+
+### Conclusion
+
+Pending analysis of experimental results.
