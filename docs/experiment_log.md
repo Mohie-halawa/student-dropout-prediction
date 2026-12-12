@@ -121,3 +121,60 @@ Pending experiment execution.
 ### Conclusion
 
 Pending analysis of experimental results.
+
+### Results
+
+All six library classifiers, two initial baselines and the custom NumPy KNN implementation were evaluated using stratified five-fold cross-validation.
+
+Logistic Regression achieved the strongest initial performance:
+
+- Accuracy: 0.8296
+- Precision: 0.7943
+- Recall: 0.6350
+- F1-score: 0.7053
+- ROC-AUC: 0.8809
+- Total validation error cost: 2263
+
+Random Forest and SVM achieved competitive validation performance, but neither exceeded Logistic Regression in F1-score or ROC-AUC.
+
+### Overfitting analysis
+
+Decision Tree and Random Forest achieved perfect training F1-scores of 1.0, with training-validation gaps of 0.3961 and 0.3192, respectively.
+
+These results indicate substantial overfitting or generalization gaps that require further investigation through model complexity control and hyperparameter tuning.
+
+Logistic Regression exhibited a substantially smaller generalization gap of 0.0307.
+
+### Gaussian Naive Bayes analysis
+
+Gaussian Naive Bayes achieved high recall (0.9666) but poor accuracy (0.3461), precision (0.3256) and ROC-AUC (0.5119).
+
+Potential explanations include violations of Gaussian distribution and conditional independence assumptions, correlated academic features, categorical feature encoding and variance smoothing.
+
+Further controlled experiments are required to investigate these explanations.
+
+### Cost-sensitive analysis
+
+Logistic Regression achieved the lowest observed validation error cost, reducing cost by approximately 60.19% compared with the majority-class baseline.
+
+An additional always-dropout baseline was proposed because the asymmetric error cost makes constant positive predictions a meaningful reference.
+
+### Custom KNN integration
+
+The custom KNN implementation reproduced all reported classification metrics of the Scikit-learn implementation.
+
+### Conclusion
+
+Logistic Regression is the leading initial classifier based on validation F1-score, ROC-AUC and the proposed error cost.
+
+However, final model selection is postponed until controlled preprocessing experiments, feature selection, hyperparameter tuning and decision threshold optimization are completed.
+
+The reserved test set remains untouched.
+
+### Reproducibility
+
+Detailed results are stored in:
+
+- results/tables/baseline_comparison.csv
+- results/tables/baseline_fold_results.csv
+- results/tables/knn_verification.csv

@@ -29,4 +29,9 @@ def get_baselines():
 
         "Zero Approved Units":
             ZeroApprovedUnitsClassifier(),
+            
+        "Always Dropout": DummyClassifier(
+            strategy="constant",
+            constant=1,
+        ),
     }

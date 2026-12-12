@@ -10,6 +10,7 @@ from sklearn.svm import SVC
 
 from src.config import RANDOM_STATE
 from src.preprocessing import build_preprocessor
+from src.models.knn_scratch import KNNFromScratch
 
 
 def build_model(classifier, scale=True):
@@ -69,6 +70,12 @@ def get_classifiers():
                 C=1.0,
                 gamma="scale",
                 random_state=RANDOM_STATE,
+            ),
+            scale=True,
+        ),
+        "KNN From Scratch": build_model(
+            KNNFromScratch(
+                n_neighbors=5,
             ),
             scale=True,
         ),
