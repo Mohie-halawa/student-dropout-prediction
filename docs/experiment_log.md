@@ -178,3 +178,96 @@ Detailed results are stored in:
 - results/tables/baseline_comparison.csv
 - results/tables/baseline_fold_results.csv
 - results/tables/knn_verification.csv
+
+## Experiment 005 — Scaling
+
+### Objective
+
+Measure the effect of standardizing numerical and ordinal features for KNN and RBF SVM.
+
+### Configuration
+
+- Data: 3,539 records and 25 candidate input features from `data/processed/train.csv`.
+- Cross-validation: stratified five-fold, shuffled with seed 42. The same splits were used in Experiment 006.
+- The unscaled and scaled pipelines used identical imputation, one-hot encoding and classifier settings. StandardScaler was fitted inside each training fold. Binary and one-hot columns retained their original values.
+- KNN used 5 neighbors. SVM used an RBF kernel with `C=1.0` and `gamma="scale"`.
+- Validation cost: 5 per false negative and 1 per false positive. Total cost sums the five validation folds.
+
+### Results
+
+F1-score and ROC-AUC are shown as the fold mean ± population standard deviation.
+
+| Model | Scaling | Validation F1 | ROC-AUC | Total validation cost |
+| --- | --- | ---: | ---: | ---: |
+| KNN | Unscaled | 0.5927 ± 0.0114 | 0.7780 ± 0.0095 | 3,051 |
+| KNN | StandardScaler | 0.6050 ± 0.0167 | 0.7908 ± 0.0070 | 2,990 |
+| SVM | Unscaled | 0.5299 ± 0.0214 | 0.8299 ± 0.0085 | 3,530 |
+| SVM | StandardScaler | 0.6754 ± 0.0188 | 0.8751 ± 0.0075 | 2,572 |
+
+### Observations and limitations
+
+- Scaling increased F1 by 0.0123 for KNN and by 0.1455 for SVM. It reduced their total validation costs by 61 and 958, respectively.
+- Both unscaled configurations underperformed their scaled counterparts on every reported validation metric. Unscaled SVM had the lowest recall at 0.4019, compared with 0.5717 after scaling.
+- SVM retained `gamma="scale"` in both pipelines. Its effective gamma depends on the variance of the transformed inputs, so the observed change includes the estimator's response to the new input variance.
+- The observed differences describe these five folds and the fixed classifier settings.
+
+### Conclusion
+
+StandardScaler gave higher F1 and ROC-AUC and lower validation cost for both models. The effect was larger for SVM.
+
+### Reproducibility
+
+- Command: `python -m experiments.scaling_experiment`
+- Summary: `results/tables/scaling_comparison.csv`
+- Per-fold metrics: `results/tables/scaling_fold_results.csv`
+- Figure: `results/figures/scaling_comparison.png`
+
+## Experiment 006 — Feature Selection
+
+### Objective
+
+Measure how retaining the top 10, 20 or 30 transformed columns affects Logistic Regression, KNN and RBF SVM compared with their all-feature pipelines.
+
+### Configuration
+
+- Data and validation: `data/processed/train.csv` and the same stratified five folds as Experiment 005.
+- Each model retained its baseline settings and used StandardScaler for numerical and ordinal columns. Imputation, scaling and one-hot encoding were fitted inside each training fold.
+- For the reduced configurations, `SelectKBest(f_classif)` ranked transformed columns after preprocessing and before fitting the classifier, using only the training fold. The available count was checked before selection. All folds supported every requested count, with 194–201 transformed columns available per fold.
+- The CSVs report accuracy, precision, recall, F1, ROC-AUC, error cost, training F1 and the training-validation F1 gap. Summary metrics include the mean and population standard deviation across folds.
+
+### Results
+
+F1-score and ROC-AUC are shown as the fold mean ± population standard deviation. Total validation cost sums `5 × FN + FP` over the five folds.
+
+| Model | Transformed features | Validation F1 | ROC-AUC | Total validation cost |
+| --- | --- | ---: | ---: | ---: |
+| Logistic Regression | All | 0.7053 ± 0.0162 | 0.8809 ± 0.0064 | 2,263 |
+| Logistic Regression | Top 10 | 0.6638 ± 0.0101 | 0.8436 ± 0.0111 | 2,553 |
+| Logistic Regression | Top 20 | 0.6870 ± 0.0170 | 0.8686 ± 0.0092 | 2,445 |
+| Logistic Regression | Top 30 | 0.6881 ± 0.0120 | 0.8726 ± 0.0104 | 2,444 |
+| KNN | All | 0.6050 ± 0.0167 | 0.7908 ± 0.0070 | 2,990 |
+| KNN | Top 10 | 0.6348 ± 0.0201 | 0.8023 ± 0.0095 | 2,681 |
+| KNN | Top 20 | 0.6499 ± 0.0258 | 0.8114 ± 0.0108 | 2,594 |
+| KNN | Top 30 | 0.6378 ± 0.0198 | 0.8054 ± 0.0118 | 2,732 |
+| SVM | All | 0.6754 ± 0.0188 | 0.8751 ± 0.0075 | 2,572 |
+| SVM | Top 10 | 0.6454 ± 0.0076 | 0.8300 ± 0.0116 | 2,723 |
+| SVM | Top 20 | 0.6599 ± 0.0230 | 0.8524 ± 0.0067 | 2,672 |
+| SVM | Top 30 | 0.6740 ± 0.0119 | 0.8572 ± 0.0135 | 2,564 |
+
+### Observations and limitations
+
+- KNN improved in F1 and ROC-AUC with all three reduced sets. Top 20 gave its highest F1 and ROC-AUC and reduced its total cost by 396. Its recall rose from 0.5083 to 0.5875 while precision fell from 0.7475 to 0.7286.
+- All three reduced Logistic Regression configurations had lower F1 and ROC-AUC and higher validation cost than the all-feature model. Top 10 had the largest decline.
+- SVM with top 10 and top 20 had lower F1 and ROC-AUC and higher cost than its all-feature configuration. Top 30 had nearly the same F1 and a cost reduction of 8, with a lower ROC-AUC of 0.8572 and a smaller F1 gap of 0.0465 versus 0.1025.
+- ANOVA ranks columns individually, so related one-hot columns compete separately and the ranking does not account for interactions. The comparisons use the same five validation folds, so small differences remain uncertain.
+
+### Conclusion
+
+Logistic Regression with all transformed features achieved the highest mean F1 and ROC-AUC and the lowest total validation cost across both experiments. Top 20 was the strongest feature set for KNN on those three metrics. Both experiments were completed using only the training records.
+
+### Reproducibility
+
+- Command: `python -m experiments.feature_selection`
+- Summary: `results/tables/feature_selection_comparison.csv`
+- Per-fold metrics: `results/tables/feature_selection_fold_results.csv`
+- Figure: `results/figures/feature_selection_comparison.png`
