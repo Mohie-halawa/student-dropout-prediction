@@ -1,0 +1,146 @@
+{
+  "model_name": "Tuned Logistic Regression",
+  "estimator": "LogisticRegression",
+  "hyperparameters": {
+    "C": 1,
+    "class_weight": null,
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": 0.0,
+    "max_iter": 2000,
+    "n_jobs": null,
+    "penalty": "deprecated",
+    "random_state": 42,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "preprocessing": {
+    "numerical": {
+      "features": [
+        "Previous qualification (grade)",
+        "Admission grade",
+        "Age at enrollment",
+        "Curricular units 1st sem (credited)",
+        "Curricular units 1st sem (enrolled)",
+        "Curricular units 1st sem (evaluations)",
+        "Curricular units 1st sem (approved)",
+        "Curricular units 1st sem (grade)",
+        "Curricular units 1st sem (without evaluations)",
+        "Unemployment rate",
+        "Inflation rate",
+        "GDP",
+        "Application order"
+      ],
+      "imputation": "median",
+      "scaling": "StandardScaler"
+    },
+    "categorical": {
+      "features": [
+        "Marital Status",
+        "Application mode",
+        "Course",
+        "Previous qualification",
+        "Mother's qualification",
+        "Father's qualification",
+        "Mother's occupation",
+        "Father's occupation"
+      ],
+      "imputation": "most_frequent",
+      "encoding": "OneHotEncoder",
+      "handle_unknown": "ignore"
+    },
+    "binary": {
+      "features": [
+        "Daytime/evening attendance",
+        "Displaced",
+        "Scholarship holder",
+        "International"
+      ],
+      "imputation": "most_frequent"
+    }
+  },
+  "feature_selection": null,
+  "calibration": null,
+  "selected_threshold": 0.19,
+  "prediction_rule": "Dropout=1 when probability is greater than or equal to the threshold",
+  "cost_assumptions": {
+    "false_negative": 5,
+    "false_positive": 1,
+    "sensitivity_fn_to_fp_ratios": [
+      1,
+      2,
+      5,
+      10
+    ],
+    "units": "assumed decision-support cost"
+  },
+  "random_seed": 42,
+  "feature_list": [
+    "Marital Status",
+    "Application mode",
+    "Course",
+    "Previous qualification",
+    "Mother's qualification",
+    "Father's qualification",
+    "Mother's occupation",
+    "Father's occupation",
+    "Daytime/evening attendance",
+    "Displaced",
+    "Scholarship holder",
+    "International",
+    "Application order",
+    "Previous qualification (grade)",
+    "Admission grade",
+    "Age at enrollment",
+    "Curricular units 1st sem (credited)",
+    "Curricular units 1st sem (enrolled)",
+    "Curricular units 1st sem (evaluations)",
+    "Curricular units 1st sem (approved)",
+    "Curricular units 1st sem (grade)",
+    "Curricular units 1st sem (without evaluations)",
+    "Unemployment rate",
+    "Inflation rate",
+    "GDP"
+  ],
+  "training_only_validation_results": {
+    "samples": 3539,
+    "folds": 5,
+    "strategy": "stratified shuffled out-of-fold",
+    "roc_auc": 0.8809713687728711,
+    "brier_score": 0.12123678175585723,
+    "default_threshold": 0.5,
+    "default_metrics": {
+      "accuracy": 0.8296128849957615,
+      "precision": 0.7934065934065934,
+      "recall": 0.635004397537379,
+      "f1": 0.7054225696140694,
+      "tp": 722,
+      "tn": 2214,
+      "fp": 188,
+      "fn": 415,
+      "cost": 2263,
+      "flagged": 910,
+      "flagged_percent": 25.713478383724215
+    },
+    "selected_metrics": {
+      "accuracy": 0.7533201469341622,
+      "precision": 0.5767441860465117,
+      "recall": 0.872471416007036,
+      "f1": 0.6944347217360868,
+      "tp": 992,
+      "tn": 1674,
+      "fp": 728,
+      "fn": 145,
+      "cost": 1453,
+      "flagged": 1720,
+      "flagged_percent": 48.60129980220401
+    },
+    "always_dropout_cost": 2402,
+    "cost_reduction_vs_default": 810,
+    "cost_reduction_vs_always_dropout": 949,
+    "selection_bias": "Hyperparameters and the threshold were selected using the same training CV data."
+  }
+}

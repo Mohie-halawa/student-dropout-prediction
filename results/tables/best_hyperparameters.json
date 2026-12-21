@@ -1,0 +1,25 @@
+{
+  "KNN": {
+    "n_neighbors": 7,
+    "weights": "uniform"
+  },
+  "Logistic Regression": {
+    "C": 1
+  },
+  "Decision Tree": {
+    "max_depth": 5,
+    "min_samples_leaf": 20
+  },
+  "Random Forest": {
+    "max_depth": null,
+    "min_samples_leaf": 1,
+    "n_estimators": 200
+  },
+  "SVM": {
+    "C": 10,
+    "gamma": 0.01
+  },
+  "Gaussian Naive Bayes": {
+    "var_smoothing": 1e-05
+  }
+}
