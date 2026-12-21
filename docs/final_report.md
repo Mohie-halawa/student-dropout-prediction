@@ -1,21 +1,22 @@
-# Student Dropout Prediction: A Machine Learning Decision-Support System
+# Student Dropout Prediction
 
-**Data Mining and Machine Learning**
+**Machine Learning**
 
-An-Najah National University · Computer Engineering
+An-Najah National University
 
 | Submission details | |
 | --- | --- |
-| Student 1 | [Full name] · [Student ID] |
-| Student 2, if applicable | [Full name] · [Student ID] |
-| Instructor | [Instructor name] |
-| Submission date | [Submission date] |
+| Instructor | Dr. Bashar Tahayneh |
+| Student 1 | Mahmoud Yaseen |
+| Student 1 ID | 12217265 |
+| Student 2 | Mohie Aldeen |
+| Student 2 ID | |
 
 <!-- pagebreak -->
 
 ## Abstract
 
-This project estimates student dropout risk after the first semester using 4,424 records from the UCI Predict Students' Dropout and Academic Success dataset. Six classifier families and simple baselines were evaluated with stratified cross-validation. Logistic Regression with all 25 eligible inputs and `C=1` was selected using a cost of five units for a missed dropout and one unit for a false alert. On the 885-record holdout, the fixed 0.19 threshold achieved 84.86% recall, 0.6789 F1 and 400 cost units. The same fitted model at 0.50 achieved 64.79% recall and 542 cost units. Holdout ROC-AUC was 0.8871 and Brier score was 0.1149. A Streamlit application presents estimates, outreach guidance and the saved evaluation.
+This project estimates student dropout risk after the first semester using 4,424 records from the UCI Predict Students' Dropout and Academic Success dataset. Six classifier families and simple baselines were evaluated with stratified cross-validation. Logistic Regression with all 25 eligible inputs and `C=1` was selected using a cost of five units for a missed dropout and one unit for a false alert. On the 885-record holdout, the fixed 0.19 threshold achieved 84.86% recall, 0.6789 F1 and 400 cost units. The same fitted model at 0.50 achieved 64.79% recall and 542 cost units. Holdout ROC-AUC was 0.8871 and Brier score was 0.1149. A Streamlit form displays the risk classification and estimated dropout probability.
 
 ## 1. Introduction and Problem Definition
 
